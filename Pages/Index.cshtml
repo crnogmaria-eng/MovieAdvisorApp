@@ -1,0 +1,51 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Movie Advisor";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 mb-3">🎬 Movie Rating Predictor</h1>
+            <p class="lead">Naš sustav koristi strojno učenje kako bi predvidio ocjenu filma na temelju tvojih želja.</p>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6 card shadow p-4">
+            <form method="post">
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold">Odaberi žanr:</label>
+                    <select asp-for="SelectedGenre" class="form-select">
+                        <option value="Action">Akcija</option>
+                        <option value="Comedy">Komedija</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Horror">Horor</option>
+                        <option value="Sci-Fi">Znanstvena fantastika</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold">Budžet filma ($):</label>
+                    <input asp-for="SelectedBudget" type="number" class="form-control" placeholder="npr. 50000000" />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">🚀 Preporuči film</button>
+            </form>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.PredictionResult))
+    {
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-6 card border-success text-center p-4 shadow-sm">
+                <h2 class="text-success">Naša preporuka!</h2>
+                <p>Predviđam da će ovaj film imati ocjenu:</p>
+                <div class="display-2 font-weight-bold text-primary">@Model.PredictionResult</div>
+                <p class="text-muted">/ 10</p>
+            </div>
+        </div>
+    }
+</div>
