@@ -1,51 +1,74 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Movie Advisor";
+    ViewData["Title"] = "AI Movie Advisor";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8 text-center">
-            <h1 class="display-4 mb-3">🎬 Movie Rating Predictor</h1>
-            <p class="lead">Naš sustav koristi strojno učenje kako bi predvidio ocjenu filma na temelju tvojih želja.</p>
-            <hr />
+<div class="container py-5">
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-3 fw-bold text-primary">🎥 Movie Advisor</h1>
+            <p class="lead text-muted">Naš sustav koristi strojno učenje na Azure oblaku kako bi vam preporučio idealan film.</p>
         </div>
     </div>
 
-    <div class="row justify-content-center mt-4">
-        <div class="col-md-6 card shadow p-4">
-            <form method="post">
-                <div class="form-group mb-3">
-                    <label class="form-label font-weight-bold">Odaberi žanr:</label>
-                    <select asp-for="SelectedGenre" class="form-select">
-                        <option value="Action">Akcija</option>
-                        <option value="Comedy">Komedija</option>
-                        <option value="Drama">Drama</option>
-                        <option value="Horror">Horor</option>
-                        <option value="Sci-Fi">Znanstvena fantastika</option>
-                    </select>
-                </div>
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Što vam se gleda?</label>
+                        <select asp-for="SelectedGenre" class="form-select form-select-lg">
+                            <option value="Action">Akcija</option>
+                            <option value="Comedy">Komedija</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Horror">Horor</option>
+                            <option value="Science Fiction">Sci-Fi</option>
+                            <option value="Animation">Animirani</option>
+                        </select>
+                    </div>
 
-                <div class="form-group mb-3">
-                    <label class="form-label font-weight-bold">Budžet filma ($):</label>
-                    <input asp-for="SelectedBudget" type="number" class="form-control" placeholder="npr. 50000000" />
-                </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Vaš idealan budžet filma ($)</label>
+                        <input asp-for="SelectedBudget" type="number" class="form-control form-control-lg" placeholder="npr. 50000000" />
+                        <div class="form-text">Model će pokušati uskladiti žanr s vašim budžetom.</div>
+                    </div>
 
-                <button type="submit" class="btn btn-primary btn-lg w-100">🚀 Preporuči film</button>
-            </form>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">🚀 Pronađi najbolji film</button>
+                </form>
+            </div>
         </div>
     </div>
 
     @if (!string.IsNullOrEmpty(Model.PredictionResult))
     {
-        <div class="row justify-content-center mt-5">
-            <div class="col-md-6 card border-success text-center p-4 shadow-sm">
-                <h2 class="text-success">Naša preporuka!</h2>
-                <p>Predviđam da će ovaj film imati ocjenu:</p>
-                <div class="display-2 font-weight-bold text-primary">@Model.PredictionResult</div>
-                <p class="text-muted">/ 10</p>
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-7">
+                    <div class="card border-0 shadow-lg bg-dark text-white rounded-4 overflow-hidden">
+                        <div class="card-body p-5 text-center">
+                            <div class="mb-3">
+                                <span class="badge rounded-pill bg-warning text-dark px-4 py-2 fw-bold">TOP PREPORUKA</span>
+                            </div>
+                            <h6 class="text-uppercase text-secondary ls-wide">Na temelju analize preporučujemo:</h6>
+                            <h1 class="display-4 fw-black text-info my-3">@Model.PredictionResult</h1>
+
+                            <div class="d-flex justify-content-center align-items-center mt-4">
+                                <div class="bg-primary text-white rounded-pill px-4 py-2 shadow">
+                                    <span class="h4 fw-bold mb-0">⭐ @Model.ScoreValue</span>
+                                    <small class="ms-1">/ 10</small>
+                                </div>
+                            </div>
+
+                            <p class="mt-4 text-muted fst-italic">"Ovaj film najbolje odgovara vašim kriterijima prema predikciji regresijskog modela."</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
     }
 </div>
+
+<style>
+    body { background-color: #f8f9fa; }
+    .fw-black { font-weight: 900; }
+    .ls-wide { letter-spacing: 2px; }
+</style>

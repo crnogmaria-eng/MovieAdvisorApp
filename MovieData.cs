@@ -1,8 +1,7 @@
-﻿namespace MovieAdvisorApp
+﻿namespace MovieAdvisorApp.Pages
 {
     public class MovieData
     {
-        // Redoslijed je bitan za JSON serijalizaciju
         public int id { get; set; } = 1;
         public string title { get; set; }
         public double vote_average { get; set; } = 0.0;
